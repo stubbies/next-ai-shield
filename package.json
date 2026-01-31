@@ -1,0 +1,73 @@
+{
+  "name": "next-ai-shield",
+  "version": "0.1.0",
+  "author": "Stubbies",
+  "description": "A lightweight security utility for Next.js (App & Pages Router) that detects and blocks AI bots/LLM scrapers. Includes a <Shield /> component for partial content hiding, a ShieldRegistry for server-side detection, and middleware utilities to protect your intellectual property from being used as training data.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:stubbies/next-ai-shield.git"
+  },
+  "keywords": [
+    "nextjs",
+    "react",
+    "ai-bot-blocker",
+    "anti-ai",
+    "gptbot",
+    "ai-shield",
+    "llm-protection",
+    "scrapers",
+    "anti-scraping",
+    "content-protection",
+    "middleware",
+    "server-components",
+    "openai-blocker",
+    "claude-bot",
+    "seo-friendly",
+    "content-privacy"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "react-server": {
+        "import": "./dist/react-server.js",
+        "require": "./dist/react-server.cjs"
+      },
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./pages": {
+      "types": "./dist/pages.d.ts",
+      "import": "./dist/pages.js",
+      "require": "./dist/pages.cjs"
+    }
+  },
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "next": "^15.1.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.3.6",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/postbuild-use-client.mjs",
+    "test": "vitest run test",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  }
+}
